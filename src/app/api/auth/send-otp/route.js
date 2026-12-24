@@ -60,7 +60,12 @@ export async function POST(req) {
 
     return new Response(JSON.stringify({ message: 'OTP sent to your mobile' }), { status: 200 });
   } catch (error) {
-    console.error('Error sending OTP:', error);
+    console.error('Error sending OTP:', JSON.stringify({
+      name: error?.name,
+      message: error?.message,
+      stack: error?.stack,
+      cause: error?.cause?.message || error?.cause,
+    }));
     return new Response(JSON.stringify({ error: 'Server error' }), { status: 500 });
   }
 }

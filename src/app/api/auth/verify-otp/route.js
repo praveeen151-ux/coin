@@ -138,7 +138,12 @@ export async function POST(req) {
       { status: 200 }
     );
   } catch (error) {
-    console.error('Error verifying OTP:', error);
+    console.error('Error verifying OTP:', JSON.stringify({
+      name: error?.name,
+      message: error?.message,
+      stack: error?.stack,
+      cause: error?.cause?.message || error?.cause,
+    }));
     return new Response(JSON.stringify({ error: 'Server error' }), { status: 500 });
   }
 }
