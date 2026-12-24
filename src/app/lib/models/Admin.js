@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { defineModel } from '../db';
 
 const AdminSchema = new mongoose.Schema({
   email: { type: String, required: true, unique: true },
@@ -43,6 +44,4 @@ const AdminSchema = new mongoose.Schema({
 
 AdminSchema.index({ 'agent.code': 1 }, { unique: true, partialFilterExpression: { 'agent.code': { $type: 'string' } } });
 
-delete mongoose.models.Admin;
-
-export default mongoose.model('Admin', AdminSchema);
+export default defineModel('Admin', AdminSchema, { reloadInDev: true });

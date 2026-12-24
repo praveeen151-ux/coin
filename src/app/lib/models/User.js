@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { defineModel } from '../db.js';
 // Explicit extension: scripts/migrate-mobile-login.mjs imports this model under plain Node
 import { ActorSchema } from './Actor.js';
 
@@ -31,4 +32,4 @@ UserSchema.index({ email: 1 }, { unique: true, partialFilterExpression: { email:
 UserSchema.index({ referredBy: 1, createdAt: -1 });
 UserSchema.index({ agentId: 1, createdAt: -1 });
 
-export default mongoose.models.User || mongoose.model('User', UserSchema);
+export default defineModel('User', UserSchema);

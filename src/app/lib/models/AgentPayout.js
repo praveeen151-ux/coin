@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { defineModel } from '../db';
 import { ActorSchema } from './Actor';
 
 // Money an admin sent to an agent. The bank reference is unique, so one transfer can't be
@@ -24,4 +25,4 @@ const AgentPayoutSchema = new mongoose.Schema({
 
 AgentPayoutSchema.index({ agentId: 1, createdAt: -1 });
 
-export default mongoose.models.AgentPayout || mongoose.model('AgentPayout', AgentPayoutSchema);
+export default defineModel('AgentPayout', AgentPayoutSchema);

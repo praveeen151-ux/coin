@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { defineModel } from '../db';
 import { ActorSchema } from './Actor';
 
 // One line per change to a user's available USDT balance, written by lib/ledger.js wherever
@@ -26,4 +27,4 @@ const LedgerEntrySchema = new mongoose.Schema({
 
 LedgerEntrySchema.index({ userId: 1, createdAt: -1, _id: -1 });
 
-export default mongoose.models.LedgerEntry || mongoose.model('LedgerEntry', LedgerEntrySchema);
+export default defineModel('LedgerEntry', LedgerEntrySchema);

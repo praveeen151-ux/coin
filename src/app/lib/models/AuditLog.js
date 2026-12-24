@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { defineModel } from '../db';
 
 // Append-only record of every admin and moderator action (approvals, payouts, wallet
 // adjustments, settings changes, team changes, logins). Written through lib/audit.js.
@@ -20,4 +21,4 @@ AuditLogSchema.index({ actorId: 1, createdAt: -1 });
 AuditLogSchema.index({ action: 1, createdAt: -1 });
 AuditLogSchema.index({ targetId: 1 });
 
-export default mongoose.models.AuditLog || mongoose.model('AuditLog', AuditLogSchema);
+export default defineModel('AuditLog', AuditLogSchema);

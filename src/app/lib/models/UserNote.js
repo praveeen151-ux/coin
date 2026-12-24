@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { defineModel } from '../db';
 import { ActorSchema } from './Actor';
 
 // Internal notes admins keep about a user (never shown to the user)
@@ -10,4 +11,4 @@ const UserNoteSchema = new mongoose.Schema({
 
 UserNoteSchema.index({ userId: 1, createdAt: -1 });
 
-export default mongoose.models.UserNote || mongoose.model('UserNote', UserNoteSchema);
+export default defineModel('UserNote', UserNoteSchema);

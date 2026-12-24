@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import mongoose from 'mongoose';
+import { getDbConnection } from '@/lib/db';
 import Transaction from '@/lib/models/Transaction';
 import User from '@/lib/models/User';
 import { readAdminToken, verifyAdminCookie } from '@/lib/adminAuth';
@@ -11,7 +11,7 @@ import { checkVerifyService } from '@/lib/twilio';
 //   down:        database unreachable (the panel itself mostly won't work)
 
 // An unreachable database would otherwise hold the check for Mongoose's 30s server selection
-const DB_TIMEOUT_MS = 5000;
+const DB_TIMEOUT_MS = 8000;
 function withTimeout(promise, ms) {
   let timer;
   const timeout = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('Timed out')), ms); });
@@ -29,7 +29,7 @@ export async function GET(request) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
     const started = Date.now();
-    await withTimeout(mongoose.connection.db.admin().ping(), DB_TIMEOUT_MS);
+    await withTimeout(getDbConnection().db.admin().ping(), DB_TIMEOUT_MS);
     database = { ok: true, latencyMs: Date.now() - started };
   } catch {
     database = { ok: false };

@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { defineModel } from '../db';
 
 const TickerSchema = new mongoose.Schema({
   pair: { type: String, required: true },
@@ -77,7 +78,4 @@ const SettingsSchema = new mongoose.Schema({
   },
 }, { timestamps: true });
 
-// Model is cached across hot reloads; drop it so schema changes apply
-delete mongoose.models.Settings;
-
-export default mongoose.model('Settings', SettingsSchema);
+export default defineModel('Settings', SettingsSchema, { reloadInDev: true });

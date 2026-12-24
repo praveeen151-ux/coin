@@ -1,7 +1,6 @@
 import mongoose from 'mongoose';
+import { defineModel } from '../db';
 import { ActorSchema } from './Actor';
-
-delete mongoose.models.Transaction;
 
 const HistorySchema = new mongoose.Schema({
   status: String,
@@ -50,4 +49,4 @@ TransactionSchema.index({ userId: 1, createdAt: -1 });
 // Dashboard analytics narrow completed requests by updatedAt (always >= the completion time)
 TransactionSchema.index({ status: 1, updatedAt: -1 });
 
-export default mongoose.models.Transaction || mongoose.model('Transaction', TransactionSchema);
+export default defineModel('Transaction', TransactionSchema, { reloadInDev: true });

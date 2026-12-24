@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { defineModel } from '../db';
 
 // Tracks OTP sends and check attempts per mobile number, before an account exists.
 // The code itself lives at Twilio. Records expire 15 minutes after the last send.
@@ -8,4 +9,4 @@ const OtpRequestSchema = new mongoose.Schema({
   attempts: { type: Number, default: 0 },
 });
 
-export default mongoose.models.OtpRequest || mongoose.model('OtpRequest', OtpRequestSchema);
+export default defineModel('OtpRequest', OtpRequestSchema);

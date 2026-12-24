@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { defineModel } from '../db';
 import { ActorSchema } from './Actor';
 
 const ReferralSchema = new mongoose.Schema({
@@ -27,4 +28,4 @@ const ReferralSchema = new mongoose.Schema({
 // (scripts/check-referral-duplicates.mjs).
 ReferralSchema.index({ transactionId: 1, userId: 1 }, { unique: true });
 
-export default mongoose.models.Referral || mongoose.model('Referral', ReferralSchema);
+export default defineModel('Referral', ReferralSchema);

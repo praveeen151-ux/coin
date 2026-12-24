@@ -3,15 +3,15 @@ import mongoose from "mongoose";
 import dbConnect from "./db";
 import Admin from "./models/Admin";
 
-const JWT_SECRET = process.env.ADMIN_JWT_SECRET;
-if (!JWT_SECRET) console.warn("⚠️ ADMIN_JWT_SECRET is not set!");
+const getJwtSecret = () => process.env.ADMIN_JWT_SECRET;
 
 // The signed token from the admin cookie, or null if it's missing, expired or tampered with.
 export function readAdminToken(req) {
   const token = req.cookies.get("adminToken")?.value;
-  if (!token || !JWT_SECRET) return null;
+  const secret = getJwtSecret();
+  if (!token || !secret) return null;
   try {
-    const decoded = jwt.verify(token, JWT_SECRET);
+    const decoded = jwt.verify(token, secret);
     return mongoose.isValidObjectId(decoded?.id) ? decoded : null;
   } catch {
     return null;
@@ -40,9 +40,11 @@ export async function verifyAdminCookie(req) {
 }
 
 export function signAdminToken(admin) {
+  const secret = getJwtSecret();
+  if (!secret) throw new Error("ADMIN_JWT_SECRET is not set");
   return jwt.sign(
     { id: admin._id, email: admin.email, role: admin.role || "admin", tv: admin.tokenVersion || 0 },
-    JWT_SECRET,
+    secret,
     { expiresIn: "7d" }
   );
 }

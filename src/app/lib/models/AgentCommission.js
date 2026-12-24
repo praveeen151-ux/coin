@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { defineModel } from '../db';
 import { ActorSchema } from './Actor';
 
 // What an agent earned from one approved deposit of a user they brought. The percentage is
@@ -26,4 +27,4 @@ AgentCommissionSchema.index({ agentId: 1, createdAt: -1 });
 AgentCommissionSchema.index({ userId: 1, createdAt: -1 });
 AgentCommissionSchema.index({ status: 1, createdAt: -1 });
 
-export default mongoose.models.AgentCommission || mongoose.model('AgentCommission', AgentCommissionSchema);
+export default defineModel('AgentCommission', AgentCommissionSchema);

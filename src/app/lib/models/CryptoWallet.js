@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { defineModel } from '../db';
 
 const CryptoWalletSchema = new mongoose.Schema({
   userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
@@ -11,5 +12,5 @@ const CryptoWalletSchema = new mongoose.Schema({
 
 CryptoWalletSchema.index({ userId: 1, address: 1 }, { unique: true });
 
-export default mongoose.models.CryptoWallet || mongoose.model('CryptoWallet', CryptoWalletSchema);
+export default defineModel('CryptoWallet', CryptoWalletSchema);
 

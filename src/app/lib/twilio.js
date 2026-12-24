@@ -4,7 +4,7 @@
 // Env: TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_VERIFY_SERVICE_SID
 // TWILIO_VERIFY_URL is only for pointing at a local stub in tests.
 
-const BASE_URL = process.env.TWILIO_VERIFY_URL || 'https://verify.twilio.com/v2';
+const getBaseUrl = () => process.env.TWILIO_VERIFY_URL || 'https://verify.twilio.com/v2';
 
 function config() {
   const { TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_VERIFY_SERVICE_SID } = process.env;
@@ -13,7 +13,7 @@ function config() {
   }
   return {
     auth: 'Basic ' + Buffer.from(`${TWILIO_ACCOUNT_SID}:${TWILIO_AUTH_TOKEN}`).toString('base64'),
-    serviceUrl: `${BASE_URL}/Services/${TWILIO_VERIFY_SERVICE_SID}`,
+    serviceUrl: `${getBaseUrl()}/Services/${TWILIO_VERIFY_SERVICE_SID}`,
   };
 }
 

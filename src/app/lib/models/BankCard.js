@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { defineModel } from '../db';
 
 const BankCardSchema = new mongoose.Schema({
   userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
@@ -11,4 +12,4 @@ const BankCardSchema = new mongoose.Schema({
 
 BankCardSchema.index({ userId: 1, accountNo: 1 }, { unique: true });
 
-export default mongoose.models.BankCard || mongoose.model('BankCard', BankCardSchema);
+export default defineModel('BankCard', BankCardSchema);

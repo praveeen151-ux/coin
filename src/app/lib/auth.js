@@ -5,8 +5,7 @@ import Wallet from "./models/Wallet";
 import jwt from "jsonwebtoken";
 
 // No fallback: a guessable default secret would let anyone forge login tokens
-const JWT_SECRET = process.env.JWT_SECRET;
-if (!JWT_SECRET) console.warn("⚠️ JWT_SECRET is not set! User login will fail.");
+const getJwtSecret = () => process.env.JWT_SECRET;
 
 /**
  * Generate JWT for a user
@@ -14,9 +13,10 @@ if (!JWT_SECRET) console.warn("⚠️ JWT_SECRET is not set! User login will fai
  * @returns {string} token
  */
 export function generateToken(user) {
-  if (!JWT_SECRET) throw new Error("JWT_SECRET is not set");
+  const secret = getJwtSecret();
+  if (!secret) throw new Error("JWT_SECRET is not set");
   const payload = { id: user._id };
-  return jwt.sign(payload, JWT_SECRET, { expiresIn: "30d" });
+  return jwt.sign(payload, secret, { expiresIn: "30d" });
 }
 
 /**
@@ -25,9 +25,10 @@ export function generateToken(user) {
  * @returns {Object|null} payload
  */
 export function verifyToken(token) {
-  if (!JWT_SECRET) return null;
+  const secret = getJwtSecret();
+  if (!secret) return null;
   try {
-    return jwt.verify(token, JWT_SECRET);
+    return jwt.verify(token, secret);
   } catch (err) {
     console.error("JWT verification failed:", err);
     return null;

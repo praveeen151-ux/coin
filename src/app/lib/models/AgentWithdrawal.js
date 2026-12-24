@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { defineModel } from '../db';
 import { ActorSchema } from './Actor';
 
 const HistorySchema = new mongoose.Schema({
@@ -50,6 +51,4 @@ const AgentWithdrawalSchema = new mongoose.Schema({
 AgentWithdrawalSchema.index({ agentId: 1, createdAt: -1 });
 AgentWithdrawalSchema.index({ status: 1, createdAt: -1 });
 
-delete mongoose.models.AgentWithdrawal;
-
-export default mongoose.model('AgentWithdrawal', AgentWithdrawalSchema);
+export default defineModel('AgentWithdrawal', AgentWithdrawalSchema, { reloadInDev: true });
